@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #f5efe6;
+  --foreground: #211b16;
+  --panel: rgba(255, 250, 243, 0.78);
+  --panel-border: rgba(99, 60, 32, 0.12);
+  --font-heading: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", serif;
+  --font-body: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", "Monaco", "Cascadia Mono", "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--foreground);
+  background:
+    radial-gradient(circle at top left, rgba(214, 136, 81, 0.18), transparent 34%),
+    radial-gradient(circle at top right, rgba(80, 130, 119, 0.16), transparent 28%),
+    linear-gradient(180deg, #fbf6ee 0%, #f5efe6 40%, #f2e9dc 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.grain {
+  position: relative;
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(33, 27, 22, 0.02), rgba(33, 27, 22, 0.02)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23996745' fill-opacity='0.08'%3E%3Ccircle cx='10' cy='12' r='1'/%3E%3Ccircle cx='60' cy='40' r='1'/%3E%3Ccircle cx='110' cy='16' r='1'/%3E%3Ccircle cx='34' cy='88' r='1'/%3E%3Ccircle cx='90' cy='66' r='1'/%3E%3Ccircle cx='122' cy='118' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.6;
+}
+
+.panel {
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+}
+
+.field {
+  @apply w-full rounded-2xl border border-black/10 bg-white/80 px-4 py-3 text-sm text-ink shadow-sm outline-none transition;
+}
+
+.field:focus {
+  @apply border-clay ring-2 ring-clay/20;
+}
+
+.button-primary {
+  @apply inline-flex items-center justify-center rounded-full bg-ink px-5 py-3 text-sm font-medium text-mist transition hover:bg-clay;
+}
+
+.button-secondary {
+  @apply inline-flex items-center justify-center rounded-full border border-black/10 bg-white/80 px-5 py-3 text-sm font-medium text-ink transition hover:border-clay hover:text-clay;
+}
